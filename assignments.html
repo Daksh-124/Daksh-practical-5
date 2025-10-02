@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignments</title>
+  <link rel="stylesheet" href="assingments.css">
+
+  <style>
+    /* You can keep this in assingments.css instead */
+    table {
+      width: 50%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+    #assignmentPagination {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    #assignmentPagination button {
+      margin: 0 4px;
+      padding: 6px 12px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #assignmentPagination button:disabled {
+      background: #bbb;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://admission.charusat.ac.in/View%20Assets/MainPage/assets/charusat%20images/logo.png" width="30p%" height="30p%"
+         class="logo" alt="University Logo">
+
+    <h1>📚 Assignments</h1>
+    <hr class="divider">
+
+    <!-- ===== Assignment Table with Pagination ===== -->
+    <table id="assignmentTable">
+      <thead>
+        <tr>
+          <th>📘 Subject</th>
+          <th>📅 Due Date</th>
+        </tr>
+      </thead>
+      <tbody id="assignmentTableBody">
+        <!-- JS will fill rows here -->
+      </tbody>
+    </table>
+
+    <!-- Pagination buttons appear here -->
+    <div id="assignmentPagination"></div>
+
+    <a href="dashboard.html" class="back-btn">⬅️ Back to Dashboard</a>
+
+    <footer>
+      <p>Last Updated: July 6, 2025</p>
+    </footer>
+  </div>
+
+  <!-- ============== Pagination Script ============== -->
+  <script>
+    const assignments = [
+      { subject: "📘 Web Development Assignment", due: "10th July" },
+      { subject: "📗 DSA Assignment", due: "20th July" },
+      { subject: "📙 Database Assignment", due: "25th July" },
+      { subject: "📒 Networking Assignment", due: "30th July" },
+      { subject: "📔 AI Assignment", due: "5th Aug" },
+      { subject: "📕 OS Assignment", due: "10th Aug" },
+      { subject: "📓 Maths Assignment", due: "15th Aug" },
+      { subject: "📒 Compiler Assignment", due: "20th Aug" }
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 3;
+
+    function renderAssignmentsPage(page) {
+      const tbody = document.getElementById("assignmentTableBody");
+      tbody.innerHTML = "";
+
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageItems = assignments.slice(start, end);
+
+      pageItems.forEach(a => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${a.subject}</td><td>${a.due}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      renderAssignmentPagination(page);
+    }
+
+    function renderAssignmentPagination(page) {
+      const totalPages = Math.ceil(assignments.length / itemsPerPage);
+      const container = document.getElementById("assignmentPagination");
+      container.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.textContent = "Prev";
+      prevBtn.disabled = page === 1;
+      prevBtn.onclick = () => {
+        currentPage--;
+        renderAssignmentsPage(currentPage);
+      };
+      container.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        btn.disabled = (i === page);
+        btn.onclick = () => {
+          currentPage = i;
+          renderAssignmentsPage(i);
+        };
+        container.appendChild(btn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.textContent = "Next";
+      nextBtn.disabled = (page === totalPages);
+      nextBtn.onclick = () => {
+        currentPage++;
+        renderAssignmentsPage(currentPage);
+      };
+      container.appendChild(nextBtn);
+    }
+
+    // Load first page on startup
+    window.onload = () => {
+      renderAssignmentsPage(currentPage);
+    };
+  </script>
+</body>
+</html>
